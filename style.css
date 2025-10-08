@@ -1,0 +1,118 @@
+* {
+    border: 1px solid red;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    height: 100vh;
+    /* per allargare il body - è consigliabile usare le percentuali invece del pixel MA per usarli il body deve avere una referenza nell'html.
+     perciò useremo l'unità vh che è più conveniente perchè prende come riferimento a finestra del browser*/
+    /* width: 50vh;   */
+}
+
+
+.brown {
+    background-color: brown;
+}
+
+.blue {
+    background-color: blue;
+}
+
+.violet {
+    background-color: violet;
+}
+
+.green {
+    background-color: green;
+}
+
+.orange {
+    background-color: orange;
+}
+
+.yellow {
+    background-color: yellow;
+}
+
+.container {
+    display: grid;
+    /* grid-template-rows: 25vh 25vh 25vh 25vh; */
+    /* 4 volte perchè ho 4 rigue - in alternativa in questi casi dove si ripetono i valori si può usare "grid-template-rows" */
+    /* grid-template-rows: repeat(4, 25vh); */
+    /* grid-template-rows con unità fr si usa insieme a height perchè la frazione deve avere un valore di riferimento */
+    grid-template-rows: 1fr 1fr 1fr 1fr;
+    height: 100vh;
+    grid-template-columns: 20vw 60vw 20vw;
+    grid-template-areas:
+        "header header header"
+        /* celle della prima riga e così via - NB: i ; vanno sempre alla fine */
+        "menu main widget1"
+        "menu main widget2"
+        "footer footer footer";
+        /* justify-items: center; */
+        /* "justify-items: center" centra gli elementi ma si perde lo stretch */
+        /* justify-items: stretch; */
+        /* align-items: center; */
+        /* gap: 8px;  */  /* per creare spazio tra le celle */
+        column-gap: 32px;
+        row-gap: 16px;
+}
+
+.area-header {
+    grid-area: header;
+}
+
+.area-menu {
+    grid-area: menu;
+}
+
+.area-main {
+    grid-area: main;
+    display: grid;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: 
+    /* gli spazi tra il punto e l'elemento sono gli spazi che voglio dare */
+    "element1 . ."
+    ". element2 ."
+    ". . element3";
+}
+
+.area-widget1 {
+
+    grid-area: widget1;
+}
+
+.area-widget2 {
+
+    grid-area: widget2;
+}
+
+.area-footer {
+    grid-area: footer;
+    height: 100px;
+    width: 200px;
+    /* justify-self: center;
+    align-self: center; */
+    place-self: center;
+    /* "place-self: center;" = justify-self: center; align-self:center; */
+}
+
+.area-element1{
+    grid-area: element1;
+}
+
+.area-element2{
+    grid-area: element2;
+}
+
+.area-element3{
+    grid-area: element3;
+}
