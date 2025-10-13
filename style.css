@@ -3,11 +3,13 @@
     box-sizing: border-box;
 }
 
+
 html,
 body {
     margin: 0px;
     padding: 0px;
 }
+
 
 body {
     height: 100vh;
@@ -21,25 +23,31 @@ body {
     background-color: brown;
 }
 
+
 .blue {
     background-color: blue;
 }
+
 
 .violet {
     background-color: violet;
 }
 
+
 .green {
     background-color: green;
 }
+
 
 .orange {
     background-color: orange;
 }
 
+
 .yellow {
     background-color: yellow;
 }
+
 
 .container {
     display: grid;
@@ -65,13 +73,77 @@ body {
         row-gap: 16px;
 }
 
+@media(min-width:480px) and (max-width: 768px) {
+    /* Per i tablet */
+
+    /* copia tutto il container */   
+.container {
+    grid-template-rows: 30vh 25vh 80vh 25vh 30vh;
+    grid-template-columns: 50vw 50vw;
+    grid-template-areas:
+        "header header" 
+        "menu menu"
+        "main main"
+        "widget1 widget2"
+        "footer footer";
+        column-gap: 0px;
+        height: auto
+} 
+body{
+    height: auto;
+}
+}
+
+
+@media(max-width: 480px) {
+    /* Per gli smartphone */
+
+    /* copia tutto il container */   
+.container {
+    display: grid;
+    /* grid-template-rows: repeat(6, 1fr); */
+    /* poichè vogliamo la pagina in verticale, le righe aumentano a 6 */
+    grid-template-rows: 30vh 25vh 80vh 25vh 25vh 30vh;
+    grid-template-columns: 100vw;
+    /* basta solo 1 colonna per che vogliamo la pagina in verticale */
+    grid-template-areas:
+    /* poichè la pagina sarà in verticale, allora dobbiamo mettere 1 "quadro" per riga per una miglior visualizzazione */
+        "header" 
+        "menu"
+        "main"
+        "widget1"
+        "widget2"
+        "footer";
+        column-gap: 32px;
+        row-gap: 16px;
+        height: auto
+} 
+
+/* una media query può contenere più di 1 regola o di avere più di una query in un css */
+body{
+    height: auto;
+}
+} 
+
+
+
+
+/* una media query può contenere più di 1 regola */
+body{
+    height: auto;
+}
+}
+
+
 .area-header {
     grid-area: header;
 }
 
+
 .area-menu {
     grid-area: menu;
 }
+
 
 .area-main {
     grid-area: main;
@@ -85,15 +157,18 @@ body {
     ". . element3";
 }
 
+
 .area-widget1 {
 
     grid-area: widget1;
 }
 
+
 .area-widget2 {
 
     grid-area: widget2;
 }
+
 
 .area-footer {
     grid-area: footer;
@@ -105,13 +180,16 @@ body {
     /* "place-self: center;" = justify-self: center; align-self:center; */
 }
 
+
 .area-element1{
     grid-area: element1;
 }
 
+
 .area-element2{
     grid-area: element2;
 }
+
 
 .area-element3{
     grid-area: element3;
